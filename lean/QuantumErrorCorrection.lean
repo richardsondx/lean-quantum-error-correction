@@ -44,7 +44,7 @@ bicycle codes, stabilizer codes, magic distillation,
 stabilizer rank, and the holographic entropy cone. The
 OpenRSI discovery class named there is D2, D5, D6, D8, D22,
 D43, and D44. This library covers none of those items at the
-operator level. It states two of the classes as recorded
+operator level. It states three of the classes as recorded
 schema forms and proves the binary code algebra below them.
 
 This file proves the first theorems of the binary code
@@ -84,12 +84,15 @@ def HasDistanceAtLeast {n : ℕ} (C : BinaryCode n) (d : ℕ) :
   ∀ c ∈ C.carrier, ∀ c' ∈ C.carrier, c ≠ c' → d ≤ dist c c'
 
 /-- A recorded schema form of the stabilizer formalism
-class. `Pauli` is a parameter, the type of the n-qubit Pauli
-group. `Stab` is a parameter, the stabilizer set inside it.
-`IsSubgroup` and `Abelian` are parameters. `NegOne` is a
-parameter, the element -I. `CodeSpace` is a parameter, and
-`IsJointPlusOneEigenspace` is a parameter that records the
-code space as the joint +1 eigenspace of the stabilizer.
+class. `Pauli` is a parameter with no qubit count `n`. It
+has no recorded tie to the n-qubit Pauli group. The name
+records the intended role only. `Stab` is a parameter, the
+stabilizer set inside it. `IsSubgroup` and `Abelian` are
+parameters. `NegOne` is a parameter, the element -I.
+`CodeSpace` is a parameter. `IsJointPlusOneEigenspace` is
+a parameter predicate on `CodeSpace`. It does not take
+`Stab` as an argument. It records no relation to the
+stabilizer. That relation is the G1 gap in GAP.md.
 `wt` is a parameter, the Pauli weight, and
 `InNormalizerOutside` is a parameter that records the
 Pauli operators in the normalizer outside the stabilizer.
@@ -118,11 +121,12 @@ class. `Err` is a parameter, the type of error operators.
 `P E† F P` recorded in an abstract operator type `Op`.
 `scalarAct` is a parameter, scalar action on `Op`, and
 `proj` is a parameter, the code projector `P` itself, as an
-element of `Op`. `Correctable` is a parameter, the
-correctability predicate for the code. The schema says the
+element of `Op`. `Correctable` is a proposition parameter
+that records correctability. It has no recorded tie to the
+code, the projector, or the errors. The schema says the
 Knill-Laflamme conditions, `P E† F P = c (E, F) P` for all
-errors `E` and `F`, hold if and only if the code is
-correctable. The density matrix and operator layer this
+errors `E` and `F`, hold if and only if `Correctable`
+holds. The density matrix and operator layer this
 rests on is not built here. That layer is the GAP step.
 This file does not prove this statement. Source: Knill and
 Laflamme, Theory of quantum error-correcting codes,
@@ -136,14 +140,14 @@ def KnillLaflammeStatement (Err Scalar Op : Type)
     = scalarAct (sandwichScalar E F) proj) ↔ Correctable
 
 /-- A recorded schema form of the quantum Singleton bound
-class, the distance lower bound bench class
-qcode-distance-lb. `QCode` is a parameter, the type of
+class. `QCode` is a parameter, the type of
 quantum codes. `n`, `k`, and `d` are parameters: the block
 length, the number of encoded qubits, and the distance of a
 code. The schema says each code in the class obeys the
 quantum Singleton bound, written here as
 `k + 2 * d ≤ n + 2`, the form of `n - k ≥ 2 * (d - 1)` with
-no natural number subtraction. No quantum code is built
+no natural number subtraction. That bound is an upper bound
+on the distance `d`. No quantum code is built
 here. That layer is the GAP step. This file does not prove
 this statement. Source: Knill and Laflamme, Theory of
 quantum error-correcting codes, Physical Review A 55

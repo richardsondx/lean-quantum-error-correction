@@ -37,8 +37,8 @@ Thirteen named theorems, all inside the axiom allowlist. Each one depends on exa
 - `dist_symm` in [lean/QuantumErrorCorrection.lean](lean/QuantumErrorCorrection.lean): the Hamming distance is symmetric. Binary code algebra.
 - `dist_triangle` in [lean/QuantumErrorCorrection.lean](lean/QuantumErrorCorrection.lean): the Hamming distance obeys the triangle inequality. Binary code algebra.
 - `dist_eq_weight_add` in [lean/QuantumErrorCorrection.lean](lean/QuantumErrorCorrection.lean): the distance from a vector to the vector plus an error is the weight of the error. Binary code algebra.
-- `error_detection` in [lean/QuantumErrorCorrection.lean](lean/QuantumErrorCorrection.lean): an error of weight below d takes a codeword to a codeword only if the error is 0. The theorem takes the condition `HasDistanceAtLeast C d` as a hypothesis: every two distinct codewords sit at distance at least d. The file does not prove that condition about a code. Binary code algebra.
-- `unique_decoding` in [lean/QuantumErrorCorrection.lean](lean/QuantumErrorCorrection.lean): two codewords with errors of weight at most t, where 2 * t is below d, that give the same received word are the same codeword with the same error. The theorem takes the condition `HasDistanceAtLeast C d` as a hypothesis: every two distinct codewords sit at distance at least d. The file does not prove that condition about a code. Binary code algebra.
+- `error_detection` in [lean/QuantumErrorCorrection.lean](lean/QuantumErrorCorrection.lean): an error of weight below d takes a codeword to a codeword only if the error is 0. The theorem takes the condition `HasDistanceAtLeast C d` as a hypothesis: every two distinct codewords sit at distance at least d. The file proves that condition for the repetition code only. It does not prove it for a general code or at operator level. Binary code algebra.
+- `unique_decoding` in [lean/QuantumErrorCorrection.lean](lean/QuantumErrorCorrection.lean): two codewords with errors of weight at most t, where 2 * t is below d, that give the same received word are the same codeword with the same error. The theorem takes the condition `HasDistanceAtLeast C d` as a hypothesis: every two distinct codewords sit at distance at least d. The file proves that condition for the repetition code only. It does not prove it for a general code or at operator level. Binary code algebra.
 - `repCode_mem_iff` in [lean/QuantumErrorCorrection.lean](lean/QuantumErrorCorrection.lean): the codewords of the repetition code are 0 and the all-ones vector. Binary code algebra.
 - `weight_allOnes` in [lean/QuantumErrorCorrection.lean](lean/QuantumErrorCorrection.lean): the weight of the all-ones vector on n bits is n. Binary code algebra.
 - `dist_zero_allOnes` in [lean/QuantumErrorCorrection.lean](lean/QuantumErrorCorrection.lean): the distance from 0 to the all-ones vector on n bits is n. Binary code algebra.
@@ -47,9 +47,9 @@ Thirteen named theorems, all inside the axiom allowlist. Each one depends on exa
 
 Three statements sit in the same file, stated and not proved:
 
-- `StabilizerCodeStatement`: a recorded schema form of the stabilizer formalism class, Gottesman 1997. `Pauli`, `Stab`, `IsSubgroup`, `Abelian`, `NegOne`, `CodeSpace`, `IsJointPlusOneEigenspace`, `wt`, `InNormalizerOutside`, and `d` are parameters. The schema says the stabilizer is an abelian subgroup of the n-qubit Pauli group, -I is not in it, the code space is the joint +1 eigenspace, and the distance is the smallest weight of a Pauli operator in the normalizer outside the stabilizer. The Pauli group at operator level is the GAP step.
-- `KnillLaflammeStatement`: a recorded schema form of the Knill-Laflamme conditions class, Knill and Laflamme 1997. `Err`, `Scalar`, `Op`, `sandwichScalar`, `projSandwich`, `scalarAct`, `proj`, and `Correctable` are parameters. The schema says the conditions P E† F P = c(E,F) P for all errors E and F hold if and only if the code is correctable. The operator layer is the GAP step.
-- `QuantumSingletonBoundStatement`: a recorded schema form of the quantum Singleton bound class, the distance lower bound bench class qcode-distance-lb. `QCode`, `n`, `k`, and `d` are parameters. The schema says each code in the class obeys k + 2 * d ≤ n + 2. No quantum code is built here.
+- `StabilizerCodeStatement`: a recorded schema form of the stabilizer formalism class, Gottesman 1997. `Pauli`, `Stab`, `IsSubgroup`, `Abelian`, `NegOne`, `CodeSpace`, `IsJointPlusOneEigenspace`, `wt`, `InNormalizerOutside`, and `d` are parameters. `Pauli` is a parameter with no qubit count n. It has no recorded tie to the n-qubit Pauli group. The name records the intended role only. The schema says the stabilizer is an abelian subgroup, -I is not in it, each CodeSpace element satisfies the parameter predicate `IsJointPlusOneEigenspace`, and d is at most wt g for each g with `InNormalizerOutside g`. The Pauli group at operator level is the GAP step.
+- `KnillLaflammeStatement`: a recorded schema form of the Knill-Laflamme conditions class, Knill and Laflamme 1997. `Err`, `Scalar`, `Op`, `sandwichScalar`, `projSandwich`, `scalarAct`, and `proj` are parameters. `Correctable` is a proposition parameter that records correctability, with no recorded tie to the code, the projector, or the errors. The schema says the conditions P E† F P = c(E,F) P for all errors E and F hold if and only if `Correctable` holds. The operator layer is the GAP step.
+- `QuantumSingletonBoundStatement`: a recorded schema form of the quantum Singleton bound class. `QCode`, `n`, `k`, and `d` are parameters. The schema says each code in the class obeys the quantum Singleton bound: n - k is at least 2 * (d - 1), an upper bound on the distance d, written here as k + 2 * d ≤ n + 2. No quantum code is built here.
 
 Lean exits 0, no sorry, no admit.
 
@@ -57,8 +57,8 @@ Lean exits 0, no sorry, no admit.
 
 - Binary vectors over ZMod 2, with Hamming weight and Hamming distance.
 - The distance laws: self distance 0, symmetry, and the triangle inequality.
-- Error detection for errors of weight below d, in the binary code class. The theorem takes `HasDistanceAtLeast C d` as a hypothesis, where every two distinct codewords sit at distance at least d. The file does not prove that condition about a code.
-- Unique decoding for errors of weight at most t when 2 * t is below d, in the binary code class. The theorem takes `HasDistanceAtLeast C d` as a hypothesis, where every two distinct codewords sit at distance at least d. The file does not prove that condition about a code.
+- Error detection for errors of weight below d, in the binary code class. The theorem takes `HasDistanceAtLeast C d` as a hypothesis, where every two distinct codewords sit at distance at least d. The file proves that condition for the repetition code only. It does not prove it for a general code or at operator level.
+- Unique decoding for errors of weight at most t when 2 * t is below d, in the binary code class. The theorem takes `HasDistanceAtLeast C d` as a hypothesis, where every two distinct codewords sit at distance at least d. The file proves that condition for the repetition code only. It does not prove it for a general code or at operator level.
 - The repetition code: its two codewords, its distance n, and its one error correction case for n at least 3.
 - Recorded schema forms, in Lean, of the stabilizer formalism class, the Knill-Laflamme conditions class, and the quantum Singleton bound class.
 
@@ -88,12 +88,12 @@ Every file must pass with exit 0. Every file must have no sorry. Every file may 
 
 - Every item needs Lean exit 0, no sorry, and only three axioms: propext, Classical.choice, and Quot.sound.
 - A definition with no theorem is a definition. We label a theorem about algebra as algebra.
-- We claim no proof unless Lean checks it. Each gap file lists every hypothesis with no Lean proof. For each one, it names the paper and theorem that prove it in mathematics. If no paper proves it, the file says `open`.
+- We claim no proof unless Lean checks it. Each gap file lists every hypothesis with no Lean proof. For each one, it names a paper and the result or construction it covers, or the word `open`.
 - AI tools draft the Lean code. Lean checks every claim. An independent judge pass checks each claim against the files. A human approves each push.
 
 ## Prior work
 
-Physlib holds zero files for quantum error correction, Knill, Laflamme, code distance, syndrome, surface code, and magic state. Its two stabilizer files use stabilizer in the group action sense, in crystal symmetry and Higgs physics. Mathlib holds zero files for those terms as well. Its 64 stabilizer files are group action stabilizer files. A direct grep of the Physlib folders finds no folder named for error correction or quantum codes. This project is the first Lean library in either collection that builds the binary code layer for quantum error correction and states the stabilizer and Knill-Laflamme classes. The audit is in the expansion run workspace, file evidence/audit-v2.txt.
+Physlib holds zero files for quantum error correction, Knill, Laflamme, code distance, syndrome, surface code, and magic state. Its two stabilizer files use stabilizer in the group action sense, in crystal symmetry and Higgs physics. Mathlib holds zero files for those terms as well. Its 64 stabilizer files are group action stabilizer files. A direct grep of the Physlib folders finds no folder named for error correction or quantum codes. This project builds the binary code layer for quantum error correction and states the three classes as recorded schema forms. The audit is in the expansion run workspace, file evidence/audit-v2.txt.
 
 ## Citing the project
 
